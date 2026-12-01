@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Yamaha YSM20R 貼片機零件辨識參數、封裝底視圖與現場調整方向。">
+  <meta name="theme-color" content="#14262d">
+  <title>YSM20R 元件辨識指南</title>
+  <link rel="stylesheet" href="guide_V1.css">
+  <script src="catalog_V1.js" defer></script>
+  <script src="special_V1.js" defer></script>
+  <script src="diagram_V1.js" defer></script>
+  <script src="app_V1.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">跳至主要內容</a>
+  <header class="masthead">
+    <div class="mast-inner wrap">
+      <p class="machine">YAMAHA <span>YSM20R</span></p>
+      <h1>元件辨識指南</h1>
+      <p class="intro">用封裝圖找設定，對照機台欄位調整。</p>
+      <nav class="nav" aria-label="指南章節">
+        <button type="button" data-page="catalog" aria-current="page">封裝與演算法</button>
+        <button type="button" data-page="common">共通參數</button>
+        <button type="button" data-page="trouble">辨識排查</button>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap">
+    <section id="catalog-page" aria-label="封裝與演算法">
+      <div class="toolbar">
+        <label for="search">搜尋封裝、演算法或參數</label>
+        <div class="search-field">
+          <span class="search-icon" aria-hidden="true"></span>
+          <input id="search" type="search" placeholder="例如 SOT、BGA、檢查線位置" spellcheck="false" autocomplete="off">
+          <button id="clear-search" type="button" hidden>清除</button>
+        </div>
+        <div id="groups" class="groups" role="group" aria-label="校正群組"></div>
+      </div>
+      <div class="workbench">
+        <aside class="picker" aria-label="選擇封裝和演算法">
+          <div class="picker-title">
+            <h2>辨識設定</h2>
+            <span id="result-count" role="status"></span>
+          </div>
+          <div class="mobile-picker">
+            <label for="setting-select">選擇設定</label>
+            <select id="setting-select"></select>
+          </div>
+          <div id="setting-list" class="setting-list"></div>
+        </aside>
+        <article id="detail" class="detail" aria-label="設定說明"></article>
+      </div>
+    </section>
+    <section id="common-page" class="text-page" hidden aria-label="共通參數"></section>
+    <section id="trouble-page" class="text-page" hidden aria-label="辨識排查"></section>
+    <noscript><p class="notice">請啟用瀏覽器的 JavaScript，即可查詢參數與查看示意圖。</p></noscript>
+  </main>
+  <footer class="site-footer wrap">
+    <p>YSM20R 元件辨識指南 <span aria-label="版本一">V1</span></p>
+    <p>圖例以辨識影像的觀察角度繪製。欄位與可用功能以現場機台軟體為準。</p>
+    <p class="sources">
+      <a href="https://www.scribd.com/document/726882811/EPP2158620-SMT-Programming-E" target="_blank" rel="noopener noreferrer">Yamaha 程式手冊 EPP2158620</a>
+      <a href="https://www.scribd.com/document/726882819/ETKMK-199-0100-YSM20R-Training-Manual-E-1" target="_blank" rel="noopener noreferrer">YSM20R 訓練手冊</a>
+      <a href="https://www.yamaha-usa-robotics.com/smt/mounters/ysm20r" target="_blank" rel="noopener noreferrer">YSM20R 機型資料</a>
+    </p>
+  </footer>
+</body>
+</html>
