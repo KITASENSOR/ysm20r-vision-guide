@@ -30,6 +30,47 @@ const fullBgaShape = [
   ...["N","E"].map(side => shownAs(ballPitch(side), "BGA端子間距" + side, {kind:"ballgrid",mode:"pitch"})),
   shownAs(ballDiameter, "BGA端子直徑", {kind:"ballgrid",mode:"diameter"})
 ];
+function connectorLead(param, side, mode) {
+  return {...param, art:{kind:"lead", side, mode}};
+}
+
+const connectorOffsets = detailed("center-x","center-y","center-r").map((param,i) => ({
+  ...param,
+  meaning:i === 2 ? "連接器引腳排列的基準方向相對元件基準的角度差。" :
+    "引腳排列的參考位置相對元件中心的 " + ["X","Y"][i] + " 向偏移。",
+  applies:"連接器E",
+  source:"程式手冊 2-41"
+}));
+const connectorEShape = [
+  ...body,
+  ...connectorOffsets,
+  connectorLead(rulerOffset,"E","ruler"),
+  connectorLead(rulerWidth,"E","ruler-width"),
+  connectorLead({...count(""), meaning:"辨識影像 E 側那一排應出現的引腳根數。"},"E","count"),
+  connectorLead(pitch(""),"E","pitch"),
+  connectorLead(leadWidth,"E","width"),
+  connectorLead(reflect,"E","reflect")
+].map((param,i) => ({...param, key:"ABCDEFGHIJKL"[i]}));
+
+const connectorNsewShape = [
+  ...body,
+  ...detailed(...sides.map(side => "ruler-" + side)),
+  rulerWidth,
+  ...sides.map(side => connectorLead(count(side),side,"count")),
+  ...sides.map(side => connectorLead(pitch(side),side,"pitch")),
+  ...detailed(...sides.map(side => "lead-width-" + side)),
+  ...detailed(...sides.map(side => "lead-reflect-" + side))
+];
+const connectorOddShape = [
+  ...body,
+  ...detailed("off-lead-E-0", "off-lead-E-1").map(param => ({
+    ...param,
+    source:"程式手冊 2-19、A-60 核對類型",
+    applies:"E 側有設計空腳位的異形連接器",
+    caution:"此欄名稱依語言包。實際使用的起訖欄、腳位編號及有效範圍，以機台版本確認。"
+  }))
+];
+
 const shapeByType = {
   chip: [...body, rulerOffset],
   bare: body,
@@ -44,6 +85,9 @@ const shapeByType = {
   bga: fullBgaShape,
   perimeter: [...body, ...detailed(...sides.map(side => "bump-count-" + side), ...sides.map(side => "bump-diameter-" + side))],
   flip: body,
+  "con-e": connectorEShape,
+  "con-nsew": connectorNsewShape,
+  "con-odd": connectorOddShape,
   special: body,
   mark: body,
   quad: body
@@ -99,6 +143,9 @@ const algorithmById = {
   "simple-0": [],
   "bga-0": [],
   "bare-0": [],
+  "con-e-0": [],
+  "con-nsew-0": [],
+  "con-odd-0": [],
 
   "chip-1": settingsById.get("chip-1").params,
   "chip-2": settingsById.get("chip-2").params,
@@ -178,7 +225,8 @@ const shapeOrderByType = {
   sop:"2-37～2-38",
   qfp:"2-38～2-39",
   simple:"2-39",
-  bga:"2-40"
+  bga:"2-40",
+  "con-e":"2-41"
 };
 
 function layoutFor(item) {
@@ -187,6 +235,9 @@ function layoutFor(item) {
   const algorithm = algorithmById[item.id];
   if (!shape || !algorithm) throw new Error("缺少欄位順序 " + item.id);
   const order = isScreenshot ? "依提供的 YSM20R 畫面排列 A–K。" :
+    item.id === "con-e-0" ? "依原廠程式手冊 2-41 的 A–L 順序。" :
+    item.id === "con-nsew-0" ? "各側欄位依原廠 A-58 項目順序排列。完整機台欄位依軟體版本核對。" :
+    item.id === "con-odd-0" ? "依原廠適用類型與語言包整理。實際欄位及順序請對照機台。" :
     item.id === "special-1" ? "引腳欄位依程式手冊 A-35、A-58 的項目順序。各組是否啟用以機台為準。" :
     "依原廠程式手冊表列順序。現場軟體版本的欄位排列可能不同。";
   const shapeSource = shapeOrderByType[item.type] ? "程式手冊 " + shapeOrderByType[item.type] : "";

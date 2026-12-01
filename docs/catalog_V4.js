@@ -1,6 +1,6 @@
 const groups = [
   ["all", "全部"], ["ic", "IC元件"], ["chip", "晶片元件"],
-  ["ball", "Ball元件", "焊球元件"], ["special", "特殊元件"]
+  ["ball", "Ball元件", "焊球元件"], ["connector", "連接器元件"], ["special", "特殊元件"]
 ];
 
 const types = {
@@ -15,6 +15,9 @@ const types = {
   bga: ["ball", "BGA", "Ball Grid Array"],
   perimeter: ["ball", "簡易倒裝晶片", "Simple FlipChip"],
   flip: ["ball", "倒裝晶片", "FlipChip"],
+  "con-e": ["connector", "連接器E", "Con-E"],
+  "con-nsew": ["connector", "連接器NSEW", "Con-NSEW"],
+  "con-odd": ["connector", "異形連接器", "Odd Con"],
   special: ["special", "特殊形狀", "Special"],
   mark: ["special", "標記型", "AsMark"],
   quad: ["special", "特殊長方形", "Sp. Quad"]
@@ -58,6 +61,9 @@ const standard = [
   setting("qfp", 0, "標準", "Normal", "四側均有外伸引腳的方形或長方形 IC，例如 LQFP。", "qfp", [...body, rulerOffset, rulerWidth, count("N"), count("E"), pitch(""), leadWidth, reflect, field("凸角遮罩", "Bumper Mask", "遮蔽封裝角落容易誤判為引腳的凸起。", "有凸角時按檢測線交點至遮蔽區的距離設定。一般無凸角的 QFP 依手冊設為 0。", "mm")], "程式手冊 2-38", "", "LQFP TQFP"),
   setting("simple", 0, "標準", "Normal", "規則排列、球數與位置可由矩陣表示的焊球封裝。", "bga", [...body, ...ballShape, ballPitch(""), ballDiameter], "程式手冊 2-39", "", "焊球 矩陣"),
   setting("bga", 0, "標準", "Normal", "以個別球位資料描述的 BGA，可處理設計上的空球位。", "bga-gap", [...body, ...ballShape, ballPitch("N"), ballPitch("E"), ballDiameter], "程式手冊 2-40", "球數和球位應一起對照規格圖。"),
+  setting("con-e", 0, "標準", "Normal", "適用於辨識影像中只有 E 側（右側）具有同形引腳的連接器。", "connector-e", [], "程式手冊 2-19、2-41", "若零件有設計上的空腳位置，可查看異形連接器。", "單側引腳 接插件"),
+  setting("con-nsew", 0, "標準", "Normal", "適用於四側都有引腳，各側可用一組腳形、腳數與間距描述的連接器。", "connector-nsew", [], "程式手冊 2-19、A-58～A-60", "若同一側有兩組不同腳形或間距，可比較特殊形狀的邊端引腳匹配。", "四側引腳 接插件"),
+  setting("con-odd", 0, "標準", "Normal", "適用於原可用連接器E辨識、但 E 側引腳排列有設計空位的連接器。", "connector-odd", [], "程式手冊 2-19、A-60", "欄位名稱與缺腳起訖採語言包對照。完整欄位順序、編號起點與啟用條件，以對應機台畫面為準。", "缺腳 空腳位 不規則接插件"),
   setting("bare", 0, "標準", "Normal", "外輪廓清楚、沒有封膠外殼的裸晶粒。", "bare", body, "程式手冊 2.5、2.6", "", "晶粒 die")
 ];
 

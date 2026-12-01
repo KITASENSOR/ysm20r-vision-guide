@@ -31,6 +31,9 @@ const captions = {
   "plcc-mark": "橘圈標示可辨識的方向特徵，實際標記以影像為準。",
   mixed: "不同腳寬或間距的引腳分組處理，橘框表示示意的分界。",
   connector: "中央為遮擋區，橘框圈出兩端可用於定位的引腳。",
+  "connector-e": "E 側一排引腳。以辨識影像確認零件方向與檢查線是否沿著這一排。",
+  "connector-nsew": "N、S、E、W 四側各有一排引腳，可分側核對腳數、間距與腳形。",
+  "connector-odd": "E 側虛線框表示設計上的空腳位置。以零件底視圖及機台腳位編號核對。",
   "mark-line": "外框有缺口時，橘線標出仍可使用的平直邊緣。",
   "mark-two": "兩個獨立亮區以各自重心與連線作為角度參考。",
   "mark-four": "四個分開的端子亮區，定位以四角端子特徵為主。",
@@ -240,6 +243,41 @@ function drawPackage(canvas, kind, key = "") {
     }
     if (kind === "bga-polar") box(162, 52, 28, 28, "", softAccent, 4);
     if (kind === "flip-ring") box(159, 48, 161, 164, "", softAccent, 5);
+    return;
+  }
+
+  if (["connector-e", "connector-nsew", "connector-odd"].includes(kind)) {
+    const left = 144, top = 63, right = 330, bottom = 195;
+    box(left, top, right - left, bottom - top, ink, edge, 8);
+    box(166, 83, 133, 90, "#354e52", edge, 5);
+    for (const px of [181, 205, 229, 253, 277]) {
+      box(px, 99, 10, 51, "#536d70", edge, 2);
+    }
+
+    const holes = kind === "connector-odd" ? [2, 3] : [];
+    [80, 99, 118, 137, 156, 175].forEach((py, i) => {
+      if (holes.includes(i)) {
+        ctx.setLineDash([4, 3]);
+        box(right, py, 37, 9, "", accent, 3);
+        ctx.setLineDash([]);
+      } else {
+        box(right - 2, py, 40, 9, metal, edge, 2);
+      }
+    });
+    word("E", 387, 135, accent);
+
+    if (kind === "connector-nsew") {
+      [177, 219, 269].forEach(px => box(px, top - 24, 13, 25, metal, edge, 2));
+      [162, 188, 214, 240, 266, 292].forEach(px => box(px, bottom - 1, 9, 23, metal, edge, 2));
+      [98, 144].forEach(py => box(left - 29, py, 31, 16, metal, edge, 3));
+      word("N", 240, 25, accent);
+      word("S", 240, 234, accent);
+      word("W", 92, 131, accent);
+    }
+    if (kind === "connector-odd") {
+      line([[349, 155], [349, 214], [315, 214]], accent, 2);
+      word("設計空位", 266, 214, accent);
+    }
     return;
   }
 
