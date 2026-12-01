@@ -41,8 +41,8 @@ h1 { font-size: clamp(1.57rem, 3.4vw, 2.8rem); line-height: 1.22; margin-block: 
 .search-field input::-webkit-search-cancel-button { display: none; }
 .search-field button { position: absolute; right: 4px; min-height: 44px; border: 0; background: none; color: var(--accent-dark); font-weight: 700; }
 .filters { display: flex; flex-wrap: wrap; gap: 4px; }
-.filters button, .param-key { min-height: 44px; border: 1px solid var(--line); background: var(--surface); border-radius: 8px; padding: 4px 8px; font-size: .82rem; font-weight: 700; }
-.filters button[aria-pressed="true"], .param-key[aria-pressed="true"] { border-color: var(--accent); background: var(--accent); color: white; }
+.filters button { min-height: 44px; border: 1px solid var(--line); background: var(--surface); border-radius: 8px; padding: 4px 8px; font-size: .82rem; font-weight: 700; }
+.filters button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent); color: white; }
 .picker-title { display: flex; align-items: center; justify-content: space-between; margin-top: 8px; gap: 5px; }
 .picker-title h2 { font-size: .9rem; }
 .picker-title span { color: var(--muted); font-size: .8rem; white-space: nowrap; }
@@ -58,7 +58,6 @@ h1 { font-size: clamp(1.57rem, 3.4vw, 2.8rem); line-height: 1.22; margin-block: 
 .result h2:focus, #main:focus { outline: none; }
 .result-tools { display: flex; align-items: center; justify-content: space-between; gap: 5px; }
 .result-tools a { display: inline-flex; align-items: center; min-height: 44px; padding-inline: 5px; font-size: .83rem; font-weight: 700; text-decoration-thickness: 1px; }
-.crumb { font-weight: 750; color: var(--accent-dark); font-size: .83rem; }
 .use { margin-block: 8px; }
 .use strong, .param-text strong { margin-inline-end: 6px; }
 .notice { background: #f8ecd7; color: #5b411c; padding: 7px 10px; margin-top: 8px; border-radius: 8px; font-size: .86rem; }
@@ -66,8 +65,6 @@ h1 { font-size: clamp(1.57rem, 3.4vw, 2.8rem); line-height: 1.22; margin-block: 
 .figure canvas { display: block; width: 100%; max-width: 520px; height: auto; margin: auto; }
 .figure figcaption { padding: 5px 8px; color: var(--muted); font-size: .81rem; border-top: 1px solid var(--line); }
 .param-title { font-size: 1.06rem; margin-block: 9px 4px; }
-.param-keys { display: flex; flex-wrap: wrap; gap: 4px; }
-.param-key { min-width: 44px; padding-inline: 5px; }
 .param-list { border-top: 1px solid var(--line); margin-top: 8px; }
 .param { border-bottom: 1px solid var(--line); }
 .param summary { display: flex; align-items: center; gap: 7px; list-style: none; min-height: 46px; padding: 7px 2px; cursor: pointer; font-weight: 750; }
@@ -107,3 +104,41 @@ h1 { font-size: clamp(1.57rem, 3.4vw, 2.8rem); line-height: 1.22; margin-block: 
   .entry small { font-size: .73rem; }
   .result { padding: 11px; }
 }
+
+.result-tools h2 { margin-block: 0; }
+.return-button {
+  background: none;
+  min-height: 44px;
+  padding: 4px 9px;
+  border: 1px solid #b8cec2;
+  border-radius: 8px;
+  color: var(--accent-dark);
+  font-weight: 700;
+  font-size: .85rem;
+  flex: none;
+}
+.return-button:hover { background: var(--selected); }
+.machine-fields {
+  margin: 9px 0 11px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.machine-fields div { display: grid; grid-template-columns: 5em minmax(0,1fr); }
+.machine-fields div + div { border-top: 1px solid var(--line); }
+.machine-fields dt, .machine-fields dd { padding: 5px 9px; font-size: .88rem; }
+.machine-fields dt { background: #edf4ef; color: var(--muted); }
+.machine-fields dd { margin: 0; overflow-wrap: anywhere; }
+.package-panel { margin-block: 5px 12px; padding-inline: 9px; border: 1px solid var(--line); border-radius: 8px; }
+.package-panel summary {
+  min-height: 44px;
+  padding-block: 9px;
+  cursor: pointer;
+  color: var(--accent-dark);
+  font-size: .9rem;
+  font-weight: 700;
+}
+.order-source { margin: 0 0 7px; }
+.field-section-title { margin: 12px 0 1px; font-size: .86rem; color: var(--accent-dark); }
+.param-list[data-parameter-section] { margin-top: 3px; }
+.param summary { scroll-margin-top: 9px; }

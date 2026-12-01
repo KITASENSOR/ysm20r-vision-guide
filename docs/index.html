@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="YSM20R 元件辨識，查詢貼片機詳細模式的欄位圖解及調整方向。">
   <meta name="theme-color" content="#15292d">
-  <title>YSM20R 元件辨識指南 V2</title>
-  <link rel="stylesheet" href="guide_V2.css">
+  <title>YSM20R 元件辨識指南 V3</title>
+  <link rel="stylesheet" href="guide_V3.css">
   <script src="catalog_V2.js" defer></script>
   <script src="special_V2.js" defer></script>
   <script src="details_V2.js" defer></script>
@@ -14,17 +14,17 @@
   <script src="detail-extras_V2.js" defer></script>
   <script src="diagram_V2.js" defer></script>
   <script src="field-diagrams_V2.js" defer></script>
-  <script src="app_V2.js" defer></script>
+  <script src="setting-fields_V3.js" defer></script>
+  <script src="app_V3.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">跳至主要內容</a>
   <header class="masthead">
     <div class="wrap mast">
-      <p class="machine">YAMAHA YSM20R <span>V2</span></p>
+      <p class="machine">YAMAHA YSM20R <span>V3</span></p>
       <h1>元件辨識指南</h1>
       <nav class="nav" aria-label="指南章節">
         <button type="button" data-page="catalog" aria-current="page">封裝設定</button>
-        <button type="button" data-page="fields">詳細模式</button>
         <button type="button" data-page="common">共通參數</button>
         <button type="button" data-page="trouble">辨識排查</button>
       </nav>
@@ -45,22 +45,6 @@
         <div id="setting-list" class="entry-list"></div>
       </aside>
       <article id="detail" class="result" aria-label="設定說明"></article>
-    </section>
-
-    <section id="fields-page" class="workbench" hidden aria-label="詳細模式">
-      <aside class="picker" aria-label="選擇詳細欄位">
-        <div class="picker-tools">
-          <label for="field-search">找詳細模式欄位</label>
-          <div class="search-field">
-            <input id="field-search" type="search" placeholder="引腳寬度 N2、檢查位置X、凸點" autocomplete="off">
-            <button id="clear-field-search" type="button" hidden>清除</button>
-          </div>
-          <div id="field-groups" class="filters" role="group" aria-label="詳細欄位分類"></div>
-          <div class="picker-title"><h2>點選欄位</h2><span id="field-count" role="status"></span></div>
-        </div>
-        <div id="field-list" class="entry-list"></div>
-      </aside>
-      <article id="field-detail" class="result" aria-label="欄位圖解"></article>
     </section>
 
     <section id="common-page" class="text-page" hidden aria-label="共通參數"></section>
