@@ -14,7 +14,7 @@ function searchText(value) {
 const searchable = settings.map(setting => ({
   setting,
   text: searchText([
-    groups.find(([id]) => id === setting.group)[1], setting.label, setting.englishType,
+    ...groups.find(([id]) => id === setting.group).slice(1), setting.label, setting.englishType,
     setting.number ? String(setting.number) : "", setting.name, setting.en, setting.use, setting.aliases,
     ...setting.params.flatMap(p => [p.name, p.en])
   ].join(" "))

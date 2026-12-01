@@ -1,6 +1,6 @@
 const groups = [
   ["all", "全部"], ["ic", "IC元件"], ["chip", "晶片元件"],
-  ["ball", "焊球元件"], ["special", "特殊元件"]
+  ["ball", "Ball元件", "焊球元件"], ["special", "特殊元件"]
 ];
 
 const types = {
