@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="YSM20R 元件辨識，查詢貼片機詳細模式的欄位圖解及調整方向。">
   <meta name="theme-color" content="#15292d">
-  <title>YSM20R 元件辨識指南 V4</title>
-  <link rel="stylesheet" href="guide_V3.css">
+  <title>YSM20R 元件辨識指南 V5</title>
+  <link rel="stylesheet" href="guide_V5.css">
   <script src="catalog_V4.js" defer></script>
   <script src="special_V2.js" defer></script>
   <script src="details_V2.js" defer></script>
@@ -15,16 +15,21 @@
   <script src="diagram_V4.js" defer></script>
   <script src="field-diagrams_V2.js" defer></script>
   <script src="setting-fields_V4.js" defer></script>
-  <script src="app_V3.js" defer></script>
+  <script src="yfact-resources_V5.js" defer></script>
+  <script src="yfact-tabs_V5.js" defer></script>
+  <script src="yfact-ui_V5.js" defer></script>
+  <script src="app_V5.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">跳至主要內容</a>
   <header class="masthead">
     <div class="wrap mast">
-      <p class="machine">YAMAHA YSM20R <span>V4</span></p>
+      <p class="machine">YAMAHA YSM20R <span>V5</span></p>
       <h1>元件辨識指南</h1>
       <nav class="nav" aria-label="指南章節">
         <button type="button" data-page="catalog" aria-current="page">封裝設定</button>
+        <button type="button" data-page="yfact">零件頁籤</button>
+        <button type="button" data-page="algorithms">演算法選擇</button>
         <button type="button" data-page="common">共通參數</button>
         <button type="button" data-page="trouble">辨識排查</button>
       </nav>
@@ -47,6 +52,8 @@
       <article id="detail" class="result" aria-label="設定說明"></article>
     </section>
 
+    <section id="yfact-page" class="text-page" hidden aria-label="零件設定頁籤"></section>
+    <section id="algorithms-page" class="text-page" hidden aria-label="識別演算法選擇"></section>
     <section id="common-page" class="text-page" hidden aria-label="共通參數"></section>
     <section id="trouble-page" class="text-page" hidden aria-label="辨識排查"></section>
     <noscript><p class="notice">啟用瀏覽器的 JavaScript 後，即可查詢欄位和查看圖解。</p></noscript>

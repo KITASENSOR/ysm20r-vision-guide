@@ -142,3 +142,36 @@ h1 { font-size: clamp(1.57rem, 3.4vw, 2.8rem); line-height: 1.22; margin-block: 
 .field-section-title { margin: 12px 0 1px; font-size: .86rem; color: var(--accent-dark); }
 .param-list[data-parameter-section] { margin-top: 3px; }
 .param summary { scroll-margin-top: 9px; }
+
+
+.nav { flex-wrap: wrap; }
+.guide-links { display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; margin-block: 8px; }
+.guide-links a, .tab-strip a { display: inline-flex; min-height: 44px; align-items: center; }
+.action-link { padding-inline: 10px; background: var(--selected); border-radius: 6px; font-weight: 700; }
+.tab-strip { display: flex; flex-wrap: wrap; gap: 6px; padding: 4px 2px 9px; border-bottom: 1px solid var(--line); }
+.tab-strip a { padding-inline: 12px; white-space: nowrap; text-decoration: none; border-radius: 7px; }
+.tab-strip a[aria-current] { background: var(--selected); font-weight: 800; }
+#yfact-page h3, #yfact-page h4 { margin-block: 12px 3px; }
+#yfact-page label, #algorithms-page label { display: block; margin-block: 12px 4px; font-weight: 750; }
+#yfact-page input, #algorithms-page input { width: 100%; min-height: 44px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 7px; font: inherit; }
+.yfact-photo { display: grid; justify-items: start; gap: 3px; margin: 9px 0; }
+.yfact-photo a { display: flex; justify-content: center; align-items: center; width: min(100%, 440px); border: 1px solid var(--line); border-radius: 6px; background: #fff; }
+.yfact-photo img { display: block; width: 100%; max-height: 235px; object-fit: contain; border-radius: 5px; }
+.screen-photo a { width: min(100%, 520px); }
+.screen-photo img { max-height: none; }
+.yfact-photo figcaption { font-size: .8rem; color: var(--muted); }
+.field-matches { padding: 6px 8px; background: var(--selected); border-radius: 7px; margin-top: 7px; }
+.field-matches p { margin: 0 0 3px; }
+.field-matches a { display: flex; gap: 8px; align-items: center; min-height: 44px; border-top: 1px solid var(--line); overflow-wrap: anywhere; }
+.field-matches span { font-size: .8rem; color: var(--muted); min-width: 4em; flex-shrink: 0; }
+.resource-extras, .algo-group { border: 1px solid var(--line); border-radius: 9px; padding: 0 10px; margin-top: 10px; }
+.resource-extras > summary, .algo-group > summary { min-height: 44px; padding-top: 9px; cursor: pointer; font-weight: 750; }
+.algo-group > summary span { color: var(--muted); font-size: .8rem; margin-left: 6px; }
+.algo-group h3 { font-size: 1rem; margin: 6px 0; }
+.algo-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 140px), 1fr)); gap: 8px; margin-bottom: 12px; }
+.algo-card { min-width: 0; padding: 6px; background: #f6faf8; border: 1px solid var(--line); border-radius: 7px; }
+.algo-card .yfact-photo { margin-block: 0 4px; }
+.algo-card .yfact-photo img { height: 92px; }
+.algo-card .reference { display: block; }
+.algo-open { display: flex; justify-content: space-between; align-items: center; gap: 3px; min-height: 44px; }
+.machine-path { font-weight: 750; color: var(--accent-dark); }

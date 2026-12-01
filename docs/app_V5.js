@@ -47,7 +47,7 @@ function matchedSettings() {
 function html(value) {
   const holder = document.createElement("span");
   holder.textContent = value;
-  return holder.innerHTML;
+  return holder.innerHTML.replaceAll('"', "&quot;");
 }
 
 function note(text) {
@@ -71,17 +71,19 @@ function parameterMarkup(param) {
   const condition = param.conditionalGroup ? "機台 " + param.conditionalSide + " 側啟用第 " + param.conditionalGroup + " 組時使用。" : "";
   const caption = condition || (param.applies ? "適用條件　" + param.applies : "橘色標示取樣、量測或調整的位置。");
   return `
-    <figure class="figure">
+    ${yfactPhoto(param.yfactImage, param.name + "原廠圖解", "YFacT 內建說明圖")}
+    ${!param.yfactImage && param.yfactScreen ? yfactPhoto(param.yfactScreen, "手冊中的頁籤畫面", "頁籤畫面。點圖可放大。", "screen-photo") : ""}
+    ${!param.yfactImage && !param.yfactScreen ? `<figure class="figure">
       <canvas width="${drawingWidth * 2}" height="${drawingHeight * 2}" role="img" aria-label="${html(param.name)}的圖解"></canvas>
       <figcaption>${html(caption)}</figcaption>
-    </figure>
+    </figure>` : ""}
     <div class="param-text">
       <div><h3>欄位意義</h3><p>${html(param.meaning)}</p></div>
       <div><h3>調整方向</h3><p>${html(param.adjust)}</p></div>
       ${param.example ? `<p><strong>截圖範例值</strong>${html(param.example + (param.unit ? " " + param.unit : ""))}</p>` : ""}
     </div>
     ${note(param.caution)}
-    ${param.source ? `<p class="reference">${html(param.source)}、專案語言包</p>` : param.caution ? '<p class="reference">專案語言包</p>' : ""}`;
+    ${param.source ? `<p class="reference">${html(param.source)}${param.yfactScreen ? "" : "、專案語言包"}</p>` : param.caution ? '<p class="reference">專案語言包</p>' : ""}`;
 }
 
 function parameterRow(param, open = false, diagram = "") {
@@ -97,6 +99,7 @@ function parameterRow(param, open = false, diagram = "") {
     if (!row.open || card.hasChildNodes()) return;
     card.innerHTML = parameterMarkup(param);
     const canvas = card.querySelector("canvas");
+    if (!canvas) return;
     if (param.key && diagram === "sot") {
       canvas.width = 960;
       canvas.height = 520;
@@ -139,11 +142,14 @@ function renderSetting(item, fieldId = "", missingField = false) {
     <details class="package-panel"${narrow.matches ? "" : " open"}>
       <summary>適用零件與封裝圖</summary>
       <p class="use">${html(item.use)}</p>
+      ${item.id === "sot-0" ? yfactPhoto("screen_sot_standard_V5.png", "微型 Tr／SOT 標準 A 至 K 欄位", "使用者提供的 YSM20R 畫面。點圖可放大。", "screen-photo") : ""}
+      ${yfactPhoto(yfactSettingIllustration(item), item.label + "辨識圖", "YFacT 內建說明圖")}
       <figure class="figure">
         <canvas class="package-image" width="960" height="520" role="img" aria-label="${html(item.label)}辨識示意圖"></canvas>
         <figcaption>${html(captions[item.diagram])}</figcaption>
       </figure>
     </details>
+    <div class="guide-links"><a href="#algorithms">${html(yfactResources.ABU62)}</a></div>
     <section id="setting-parameters" aria-label="詳細參數">
       <h3 class="param-title" tabindex="-1">詳細參數</h3>
       <p class="reference order-source">${html(layout.order)}</p>
@@ -166,7 +172,8 @@ function renderSetting(item, fieldId = "", missingField = false) {
     const region = result.querySelector('[data-parameter-section="' + section + '"]');
     if (!region) continue;
     const rows = layout[section].map(param => {
-      const row = parameterRow(param, param === selected, item.diagram);
+      const suppliedImage = yfactSettingIllustration(item,param);
+      const row = parameterRow({...param, yfactImage:suppliedImage}, param === selected, item.diagram);
       allRows.push(row);
       return row;
     });
@@ -261,6 +268,18 @@ function updateHash() {
 
 function route() {
   const fragment = location.hash.slice(1);
+  const tab = /^yfact(?:-([a-z]+)(?:-([A-Z0-9]+))?)?$/.exec(fragment);
+  if (tab) {
+    setPage("yfact");
+    renderYfact(tab[1], tab[2]);
+    return;
+  }
+  if (fragment === "algorithms") {
+    setPage("algorithms");
+    renderYfactAlgorithms();
+    window.scrollTo(0,0);
+    return;
+  }
   if (fragment === "common" || fragment === "trouble") {
     setPage(fragment);
     window.scrollTo(0,0);
@@ -376,7 +395,12 @@ route();
 for (const button of document.querySelectorAll("[data-page]")) {
   button.addEventListener("click", () => {
     setPage(button.dataset.page);
-    if (active.page === "catalog") catalogPage.classList.remove("show-result");
+    if (active.page === "catalog") {
+      catalogPage.classList.remove("show-result");
+      if (!list.childElementCount) renderCatalog();
+    }
+    if (active.page === "yfact") renderYfact();
+    if (active.page === "algorithms") renderYfactAlgorithms();
     updateHash();
     window.scrollTo(0,0);
   });
