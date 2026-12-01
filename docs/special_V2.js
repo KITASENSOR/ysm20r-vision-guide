@@ -1,5 +1,5 @@
 const markerCenter = field("中央部檢查區域直徑", "Check Diameter", "用來計算元件中央平均亮度的圓形取樣範圍。", "取樣圓以元件中央可分辨正反面的區域為主。碰到端子或外緣時縮小。", "mm");
-const allowedLength = field("引腳長度容許誤差", "Lead Length Tolerance", "容許量測到的引腳長度偏離定義值的幅度。", "減小會加嚴。先比較良品長度分布與缺陷樣品，確認異常仍會判退。", "mm");
+const allowedLength = field("引腳長度容許誤差", "Lead Length Tolerance", "容許各腳尖偏離由排端引腳尖端建立的參考線。", "減小會加嚴。先比較良品長度分布與缺陷樣品，確認異常仍會判退。", "mm");
 const ballThreshold = field("錫球存在判定界限值", "Ball Exist Threshold Level", "白色基板條件下，供機台判定球區是否出現的門檻。", "同時看有球與空位的擷取結果。一格一格調到有球位置穩定、空位不誤抓。");
 const noise = [
   field("外側／內側噪點消除", "Cut Outer/Inner Noise", "處理輪廓外側雜點或輪廓內部的斑點。", "先判斷雜點在哪一側，再只調對應項目。若小凸點被一起移除，降低處理程度。"),
@@ -15,9 +15,9 @@ const terminal = [
   field("端子長度N／S", "Terminal Length N/S", "兩端各自的金屬區長度。", "矩形端子填實測長度。手冊所述的圓形端子模式填 0，配合寬度欄的直徑。", "mm"),
   field("檢出位置Y N／S", "Find PosY N/S", "元件中心到各端子重心的 Y 向偏移。", "先對照相機影像與原點定義，再分別填兩端的位置。", "mm")
 ];
-const rootOrTip = field("引腳檢測位置", "Lead Search", "選擇用接近引腳根部或末端的特徵定位。", "比較根部與末端的清楚程度。反光或彎腳使其中一段不穩時，在試辨識中切換檢測位置。");
-const rightAngle = field("直角匹配", "Right Angle Fitting", "依互相垂直的引腳排列擬合中心與角度。", "四側引腳大致正交且原判定角度跳動時，對照開關結果確認 R 補正。");
-const leadFilter = field("引腳檢測濾波", "Lead Search Filter", "過濾可能被當成引腳的影像特徵。", "先確認亮帶分離。雜訊集中在引腳區時比較濾波設定，確認細腳仍能保留。");
+const rootOrTip = field("引腳檢測", "Lead Search", "選擇用接近引腳根部或末端的特徵定位。", "比較根部與末端的清楚程度。反光或彎腳使其中一段不穩時，在試辨識中切換檢測位置。");
+const rightAngle = field("正交度提取", "Right Angle Fitting", "依互相垂直的引腳排列擬合中心與角度。", "四側引腳大致正交且原判定角度跳動時，對照開關結果確認 R 補正。");
+const leadFilter = field("過濾次數", "Lead Search Filter", "過濾可能被當成引腳的影像特徵。", "先確認亮帶分離。雜訊集中在引腳區時比較濾波設定，確認細腳仍能保留。");
 const excessiveBall = field("多餘錫球檢查", "Excessive Ball Check", "檢查指定球位以外是否出現球狀物。", "啟用時用無多球樣品及異常樣品確認。誤判先核對球位圖、光源及二值化。");
 const groupGeometry = field("引腳群組與尺寸", "Lead Groups", "把同一側不同間距、寬度或長度的引腳分開描述。", "依底視影像從第一組開始逐群點數與量測，再確認群組選到的位置。");
 
@@ -81,7 +81,7 @@ const special = [
   setting("plcc", 4, "方向判定", "Check Direction", "有可在底部辨識的極性標記或方向特徵的 PLCC。", "plcc-mark", [rootOrTip, ...direction], "程式手冊 A-34"),
   setting("special", 1, "邊端引腳匹配", "Side Lead Fitting", "同側腳分兩組、腳寬或間距各不相同的特殊封裝。", "mixed", [groupGeometry, count(""), pitch(""), leadWidth, reflect, allowedLength, extraLeads], "程式手冊 A-35"),
   setting("special", 2, "長連接器識別", "Long Connector", "本體中央腳位被外殼、遮擋或吸取蓋影響，兩端仍可辨識的長型連接器。", "connector", [
-    field("參與定位的引腳數", "Number of leads used at both ends", "設定長連接器兩端用來計算位置的引腳數。", "從左右端選清楚的引腳，確認選定的位置避開中央遮擋。", "根"), extraLeads
+    field("檢查邊端引腳數", "Number of leads used at both ends", "設定長連接器兩端用來計算位置的引腳數。", "從左右端選清楚的引腳，確認選定的位置避開中央遮擋。", "根"), extraLeads
   ], "程式手冊 A-35", "", "接插件 接外掛程式 長型連接器"),
   setting("mark", 1, "標記線", "Mark Line", "外框局部缺損或超出視野，仍有穩定直邊可供定位的長方形元件。", "mark-line", [
     field("檢測方向", "Detection Direction", "指定使用哪個方向的外框直線。", "先測自動，若相機畫面只有固定方向的直邊清楚，再比較指定方向。"),
